@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a reproducible problem in Anti-Mnemonic
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. **Do not report security vulnerabilities here** — see SECURITY.md.
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `uv run antimnemonic rank ...`
+        2. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - OS:
+        - Python (`python --version`):
+        - `uv run antimnemonic --help` version / git SHA:
+    validations:
+      required: true

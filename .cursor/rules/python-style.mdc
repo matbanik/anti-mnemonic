@@ -1,0 +1,12 @@
+---
+description: Python style for src and tests — ruff, pyright strict, no placeholders as finished work
+globs: "**/*.py"
+alwaysApply: true
+---
+
+# Python style
+
+- Python 3.12+, pyright strict, ruff `E,F,I,UP,B`.
+- No bare `Any` unless talking to untyped YAML/`kenlm`.
+- No `TODO`/`NotImplementedError` as finished work.
+- Feature weights belong in YAML, not in Python literals (except tests).

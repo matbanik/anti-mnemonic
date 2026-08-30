@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# Ranking output
+output/
+
+# KenLM / n-gram model artifacts (keep models/README.md)
+models/*.arpa
+models/*.bin
+models/*.klm
+models/*.mmap
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets / local
+.env
+.mcp.json
+
+# Agent scratch
+.tmp/
+scratchpad/

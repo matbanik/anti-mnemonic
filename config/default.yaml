@@ -1,0 +1,70 @@
+# Scoring contract version 1
+#
+# Independent Codex review (gpt-5.6-sol high, 2026-08-30) required a
+# versioned, candidate-local contract: never min-max over a ranking batch.
+# Rank, export, and explain all consume ScoreResult from this file.
+
+score_contract_version: 1
+normalization: fixed_bounds
+tie_breaker: candidate_lexicographic
+duplicate_charset: reject
+
+# Weights are non-negative. The composite is sum(weight_i * normalized_i).
+# They need not sum to 1; defaults here do so that totals stay in [0, 1].
+#
+# sequence_likelihood family: ngram_rarity (table) and linguistic_rarity
+# (KenLM) estimate related signals. Default KenLM weight is 0 so the table
+# is the sole sequence-likelihood term until a model is configured.
+weights:
+  character_rarity: 0.10
+  ngram_rarity: 0.22
+  linguistic_rarity: 0.00
+  unpronounceability: 0.14
+  pattern_absence: 0.18
+  keyboard_irregularity: 0.16
+  digit_position: 0.12
+  visual_confusability: 0.08
+
+# Per-feature raw domain used for fixed-bound normalization.
+# normalized = 0 if hi == lo (zero-variance); else clip((raw-lo)/(hi-lo), 0, 1).
+# Higher raw always means more anti-mnemonic (harder to remember).
+bounds:
+  character_rarity: { lo: 0.0, hi: 1.0 }
+  ngram_rarity: { lo: 0.0, hi: 1.0 }
+  linguistic_rarity: { lo: 0.0, hi: 1.0 }
+  unpronounceability: { lo: 0.0, hi: 1.0 }
+  pattern_absence: { lo: 0.0, hi: 1.0 }
+  keyboard_irregularity: { lo: 0.0, hi: 1.0 }
+  digit_position: { lo: 0.0, hi: 1.0 }
+  visual_confusability: { lo: 0.0, hi: 1.0 }
+
+# Uncalibrated heuristic. Do not treat "middle is worst" as science.
+# Override this table to test position hypotheses.
+digit_position:
+  by_index:
+    "0": 0.42
+    "1": 0.48
+    "2": 0.55
+    "3": 0.58
+    "4": 0.58
+    "5": 0.55
+    "6": 0.48
+    "7": 0.42
+  no_digit: 0.50
+  extra_index: 0.50
+
+pronounceability:
+  vowels: "AEIOUY"
+  digit_as_vowel: "8"
+
+kenlm:
+  # Space-separated character tokens. Leave empty to disable.
+  model_path: ""
+  # Maps KenLM log10 score (more negative = rarer) into raw [0, 1].
+  log10_lo: -20.0
+  log10_hi: -1.0
+
+data:
+  character_frequency: data/character_frequency.csv
+  ngram_frequency: data/ngram_frequency.csv
+  chunks: data/chunks.txt

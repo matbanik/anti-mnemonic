@@ -1,0 +1,15 @@
+---
+description: TDD policy — tests are immutable specifications, never modify assertions to make them pass
+globs: tests/**/*.py
+alwaysApply: true
+---
+
+# TDD Policy
+
+Tests are the specification. They are written BEFORE the implementation.
+
+1. Write the test first. Confirm it fails for the right reason (Red).
+2. Implement just enough code to pass (Green).
+3. Refactor while keeping tests green.
+4. Never modify test assertions to make them pass.
+5. Bug fixes require a failing regression test first.
