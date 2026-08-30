@@ -12,13 +12,12 @@ duplicate_charset: reject
 # Weights are non-negative. The composite is sum(weight_i * normalized_i).
 # They need not sum to 1; defaults here do so that totals stay in [0, 1].
 #
-# sequence_likelihood family: ngram_rarity (table) and linguistic_rarity
-# (KenLM) estimate related signals. Default KenLM weight is 0 so the table
-# is the sole sequence-likelihood term until a model is configured.
+# sequence_likelihood family: linguistic_rarity (KenLM full-sequence log10)
+# is the primary term; ngram_rarity is the shallower table average.
 weights:
   character_rarity: 0.10
-  ngram_rarity: 0.22
-  linguistic_rarity: 0.00
+  ngram_rarity: 0.08
+  linguistic_rarity: 0.14
   unpronounceability: 0.14
   pattern_absence: 0.18
   keyboard_irregularity: 0.16
@@ -58,11 +57,11 @@ pronounceability:
   digit_as_vowel: "8"
 
 kenlm:
-  # Space-separated character tokens. Leave empty to disable.
-  model_path: ""
-  # Maps KenLM log10 score (more negative = rarer) into raw [0, 1].
-  log10_lo: -20.0
-  log10_hi: -1.0
+  # Space-separated character tokens. Empty path disables the feature (weight 0).
+  model_path: data/kenlm_chars.arpa
+  # log10 extrema over all 40,320 ZQXJKVB8 permutations of this model (clipping 0).
+  log10_lo: -27.952213287353516
+  log10_hi: -22.359058380126953
 
 data:
   character_frequency: data/character_frequency.csv

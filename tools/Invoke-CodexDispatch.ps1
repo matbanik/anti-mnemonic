@@ -43,7 +43,7 @@ param(
     [string]$ApiKeyEnvVar,
 
     [Parameter(Mandatory = $false)]
-    [string]$WorkingDirectory = 'P:/anti-mnemonic',
+    [string]$WorkingDirectory,
 
     [Parameter(Mandatory = $false)]
     [string]$CodexExecutable = 'codex',
@@ -276,6 +276,10 @@ function Get-PhysicalPath {
     return [System.IO.Path]::GetFullPath($resolved).Replace('\', '/')
 }
 
+function Get-ScriptRepoRoot {
+    return (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..')).FullName.Replace('\', '/')
+}
+
 # 1. Parameter Validation
 if ([string]::IsNullOrEmpty($PromptText) -and [string]::IsNullOrEmpty($PromptFile)) {
     [Console]::Error.WriteLine("Either -PromptText or -PromptFile must be specified.")
@@ -316,8 +320,9 @@ if ($BenchmarkIsolation) {
         [Console]::Error.WriteLine("BenchmarkIsolation forbids search.")
         exit 1
     }
+    $repoRootLexical = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..')).Replace('\', '/')
     $benchmarkRootLexical = [System.IO.Path]::GetFullPath(
-        "P:/anti-mnemonic/.benchmark-work/context-provider/provider-root"
+        (Join-Path $repoRootLexical '.benchmark-work/context-provider/provider-root')
     ).Replace('\', '/')
     $workDirLexical = [System.IO.Path]::GetFullPath($WorkingDirectory).Replace('\', '/')
     if ($workDirLexical -ne $benchmarkRootLexical) {
@@ -325,7 +330,7 @@ if ($BenchmarkIsolation) {
         exit 1
     }
     $benchmarkSchemaLexical = [System.IO.Path]::GetFullPath(
-        "P:/anti-mnemonic/.agent/schemas/headroom-standalone-answer.schema.json"
+        (Join-Path $repoRootLexical '.agent/schemas/headroom-standalone-answer.schema.json')
     ).Replace('\', '/')
     $schemaLexical = if ([string]::IsNullOrEmpty($OutputSchema)) {
         ""
@@ -407,12 +412,15 @@ if (-not [string]::IsNullOrEmpty($ApiKeyEnvVar)) {
 }
 
 # Validate WorkingDirectory
+if ([string]::IsNullOrWhiteSpace($WorkingDirectory)) {
+    $WorkingDirectory = Get-ScriptRepoRoot
+}
 $canonicalWorkDir = Get-PhysicalPath $WorkingDirectory
 if (-not (Test-Path $canonicalWorkDir)) {
     [Console]::Error.WriteLine("WorkingDirectory does not exist.")
     exit 1
 }
-$canonicalRepoRoot = Get-PhysicalPath "P:/anti-mnemonic"
+$canonicalRepoRoot = Get-PhysicalPath (Get-ScriptRepoRoot)
 if (-not ($canonicalWorkDir -eq $canonicalRepoRoot -or $canonicalWorkDir.StartsWith($canonicalRepoRoot + "/", [System.StringComparison]::OrdinalIgnoreCase))) {
     [Console]::Error.WriteLine("WorkingDirectory must be under the repository root.")
     exit 1
@@ -450,8 +458,8 @@ if (-not [string]::IsNullOrEmpty($PromptFile)) {
 # physically resolved. This mode is intentionally exact so normal dispatches
 # remain backward compatible.
 if ($BenchmarkIsolation) {
-    $benchmarkRoot = Get-PhysicalPath "P:/anti-mnemonic/.benchmark-work/context-provider/provider-root"
-    $benchmarkSchema = Get-PhysicalPath "P:/anti-mnemonic/.agent/schemas/headroom-standalone-answer.schema.json"
+    $benchmarkRoot = Get-PhysicalPath (Join-Path (Get-ScriptRepoRoot) '.benchmark-work/context-provider/provider-root')
+    $benchmarkSchema = Get-PhysicalPath (Join-Path (Get-ScriptRepoRoot) '.agent/schemas/headroom-standalone-answer.schema.json')
     if ($canonicalWorkDir -ne $benchmarkRoot) {
         [Console]::Error.WriteLine("BenchmarkIsolation requires the exact provider-root working directory.")
         exit 1

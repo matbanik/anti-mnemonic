@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from pathlib import Path
+from shutil import which
 
 import typer
 
@@ -17,6 +18,8 @@ from antimnemonic.export import (
 )
 from antimnemonic.features import build_features
 from antimnemonic.generator import generate
+from antimnemonic.kenlm_compile import BuildBinaryMissing, compile_arpa
+from antimnemonic.kenlm_train import tokenize_prose
 from antimnemonic.paths import resolve_repo_path
 from antimnemonic.scorer import CompositeScorer, contributions_match_total
 from antimnemonic.types import FEATURE_NAMES
@@ -94,6 +97,8 @@ def explain(
     typer.echo(f"candidate: {result.candidate}")
     typer.echo(f"score:     {result.total:.6f}")
     typer.echo(f"digest:    {result.config_digest}")
+    if result.model_ids:
+        typer.echo(f"model:     {', '.join(result.model_ids)}")
     typer.echo(f"{'feature':<24} {'raw':>10} {'norm':>10} {'weight':>10} {'contrib':>10}  detail")
     for name in FEATURE_NAMES:
         flag = "" if result.available[name] else " (off)"
@@ -126,6 +131,49 @@ def compare(
     overlap = top_overlap(left_order, right_order, top)
     typer.echo(f"spearman={rho:.4f} top_{top}_overlap={overlap}/{top}")
     typer.echo(f"left_digest={left_cfg.digest[:12]} right_digest={right_cfg.digest[:12]}")
+
+
+@app.command("train-lm")
+def train_lm(
+    text: Path = typer.Option(..., exists=True, readable=True, help="UTF-8 prose."),
+    output: Path = typer.Option(Path("data/english_chars.txt"), help="Character-tokenized output."),
+) -> None:
+    """Tokenize prose for KenLM. Estimation still requires lmplz (Linux/CI)."""
+    tokenized = tokenize_prose(text.read_text(encoding="utf-8"))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(tokenized, encoding="utf-8")
+    line_count = tokenized.count("\n")
+    typer.echo(f"wrote {output} lines={line_count}")
+    lmplz = which("lmplz")
+    if lmplz is None:
+        typer.echo(
+            "lmplz is not on PATH. Query/ranking does not need it — use "
+            "data/kenlm_chars.arpa. Retrain with tools/build_char_lm.sh on Linux or CI."
+        )
+        return
+    typer.echo(f"lmplz found at {lmplz}; run tools/build_char_lm.sh to write the ARPA.")
+
+
+@app.command("compile-lm")
+def compile_lm(
+    arpa: Path = typer.Option(
+        Path("data/kenlm_chars.arpa"),
+        exists=True,
+        readable=True,
+        help="ARPA model to convert.",
+    ),
+    output: Path = typer.Option(Path("data/kenlm_chars.bin"), help="KenLM probing binary."),
+) -> None:
+    """ARPA to KenLM probing .bin. Speeds load; does not change scores."""
+    try:
+        compile_arpa(arpa, output)
+    except BuildBinaryMissing:
+        typer.echo(
+            "build_binary is not on PATH. Query/ranking does not need it — use "
+            "data/kenlm_chars.arpa. Convert with a pinned kenlm-ex 0.2.1 build on Linux/CI."
+        )
+        return
+    typer.echo(f"wrote {output}")
 
 
 def main() -> None:

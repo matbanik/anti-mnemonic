@@ -12,4 +12,4 @@ Not a copy of the Zorivest harness. Small files only.
 
 **Skills** (Cursor-discoverable) live in **`.agents/skills/`**, not here.
 
-Dispatch wrapper: `tools/Invoke-CodexDispatch.ps1` (cwd `P:/anti-mnemonic`, receipts `C:/Temp/anti-mnemonic/dispatch/`).
+Dispatch wrapper: `tools/Invoke-CodexDispatch.ps1` (cwd = repository root, receipts `C:/Temp/anti-mnemonic/dispatch/`).

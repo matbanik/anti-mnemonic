@@ -1,0 +1,12 @@
+{
+  "model": "claude-fable-5-thinking-high",
+  "agent_id": "01846214-9a75-44dc-bafa-ebbd4a1dcede",
+  "seed": 20260830,
+  "resume": false,
+  "n": 63,
+  "prompt": "docs/experiment-m4/run-a-seed20260830-prompt.txt",
+  "prompt_sha256": "a2b319232c44414fae1989b19bebbccaa587d6e7f95371f679298319d7ab3ddb",
+  "raw_sha256": "5345113fea122f26b988e48b87c22963d47cba01d7ec7f161c1e43d61e5bd839",
+  "response_sha256": "3eda1f07fbfed64838d7821895b67ce340bd3e88b62df044b0efedf62bf64e8f",
+  "validation": "permutation_ok"
+}

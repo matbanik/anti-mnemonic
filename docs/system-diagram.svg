@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 430" role="img" aria-labelledby="title desc">
+  <title id="title">Anti-Mnemonic system architecture</title>
+  <desc id="desc">The character set ZQXJKVB8 becomes 40,320 permutations. Feature judges and YAML weights produce a ScoreResult used by rank, explain, and export.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L10 5L0 10Z" fill="#5d7185"/>
+    </marker>
+    <filter id="cardShadow" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#12263a" flood-opacity=".13"/>
+    </filter>
+    <style>
+      .label { font: 700 18px Arial, Helvetica, sans-serif; fill: #13293d; }
+      .small { font: 600 14px Arial, Helvetica, sans-serif; fill: #24465f; }
+      .mono { font: 800 22px Consolas, 'Liberation Mono', monospace; fill: #0d3657; letter-spacing: 1px; }
+      .arrow { fill: none; stroke: #5d7185; stroke-width: 3; marker-end: url(#arrow); }
+      .card { stroke-width: 2.5; filter: url(#cardShadow); }
+    </style>
+  </defs>
+
+  <rect width="1280" height="430" rx="18" fill="#f5f8fa"/>
+  <text x="38" y="47" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#102f54">ANTI-MNEMONIC PIPELINE</text>
+  <text x="1242" y="45" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#61788b">higher score = predicted harder</text>
+
+  <!-- Flow arrows sit behind the cards. -->
+  <path class="arrow" d="M188 222H232"/>
+  <path class="arrow" d="M402 222H446"/>
+  <path class="arrow" d="M754 222H814"/>
+  <path class="arrow" d="M963 222H1018"/>
+  <path class="arrow" d="M707 355H790Q814 355 814 331V286H825"/>
+
+  <!-- Character set -->
+  <g>
+    <rect class="card" x="28" y="157" width="160" height="130" rx="16" fill="#e7f3fb" stroke="#2f6b91"/>
+    <text class="small" x="108" y="188" text-anchor="middle">CHARACTER SET</text>
+    <text class="mono" x="108" y="233" text-anchor="middle">ZQXJKVB8</text>
+    <text x="108" y="263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#48677d">8 unique symbols</text>
+  </g>
+
+  <!-- Permutation generator -->
+  <g>
+    <rect class="card" x="232" y="157" width="170" height="130" rx="16" fill="#fff8df" stroke="#b99035"/>
+    <text class="label" x="317" y="207" text-anchor="middle">40,320</text>
+    <text class="small" x="317" y="236" text-anchor="middle">PERMUTATIONS</text>
+    <text x="317" y="263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#715b27">generate all 8!</text>
+  </g>
+
+  <!-- Feature plugins -->
+  <g>
+    <rect class="card" x="446" y="91" width="308" height="262" rx="18" fill="#edf8f2" stroke="#438363"/>
+    <text class="label" x="600" y="126" text-anchor="middle">FEATURE JUDGES</text>
+    <text x="600" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#547363">plugin scores</text>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#21523d" text-anchor="middle">
+      <g><rect x="468" y="169" width="124" height="37" rx="18" fill="#d6ecdf"/><text x="530" y="193">char rarity</text></g>
+      <g><rect x="608" y="169" width="124" height="37" rx="18" fill="#d6ecdf"/><text x="670" y="193">patterns</text></g>
+      <g><rect x="468" y="216" width="124" height="37" rx="18" fill="#d6ecdf"/><text x="530" y="240">keyboard</text></g>
+      <g><rect x="608" y="216" width="124" height="37" rx="18" fill="#d6ecdf"/><text x="670" y="240">digit place</text></g>
+      <g><rect x="468" y="263" width="124" height="37" rx="18" fill="#d6ecdf"/><text x="530" y="287">n-grams</text></g>
+      <g><rect x="608" y="263" width="124" height="37" rx="18" fill="#c9e7d6"/><text x="670" y="287">KenLM</text></g>
+      <g><rect x="468" y="310" width="124" height="28" rx="14" fill="#d6ecdf"/><text x="530" y="329" font-size="12">unpronounceable</text></g>
+      <g><rect x="608" y="310" width="124" height="28" rx="14" fill="#d6ecdf"/><text x="670" y="329" font-size="12">looks</text></g>
+    </g>
+  </g>
+
+  <!-- YAML configuration joins the feature outputs. -->
+  <g>
+    <rect class="card" x="556" y="367" width="151" height="46" rx="12" fill="#f3eefe" stroke="#7960a8"/>
+    <text x="631.5" y="396" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="800" fill="#513a7a">YAML weights</text>
+  </g>
+
+  <!-- Unified score contract -->
+  <g>
+    <rect class="card" x="814" y="157" width="149" height="130" rx="16" fill="#e9efff" stroke="#4e67ad"/>
+    <text class="label" x="888.5" y="210" text-anchor="middle">ScoreResult</text>
+    <text x="888.5" y="237" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#43567f">fixed bounds</text>
+    <text x="888.5" y="258" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#43567f">one result</text>
+  </g>
+
+  <!-- CLI consumers -->
+  <g>
+    <rect class="card" x="1018" y="130" width="234" height="184" rx="18" fill="#fff" stroke="#2f6b91"/>
+    <text class="small" x="1135" y="163" text-anchor="middle">CLI</text>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#113a5c">
+      <rect x="1043" y="180" width="184" height="34" rx="8" fill="#e7f3fb"/><text x="1135" y="203" text-anchor="middle">rank ↑</text>
+      <rect x="1043" y="224" width="184" height="34" rx="8" fill="#e7f3fb"/><text x="1135" y="247" text-anchor="middle">explain</text>
+      <rect x="1043" y="268" width="184" height="34" rx="8" fill="#e7f3fb"/><text x="1135" y="291" text-anchor="middle">export CSV / JSON</text>
+    </g>
+  </g>
+</svg>

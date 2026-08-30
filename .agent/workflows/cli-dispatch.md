@@ -8,6 +8,6 @@ Primary reviewer: Codex `-Model gpt-5.6-sol`. Architecture/plan review: `-Reason
 
 Windows: `-Mode FullAccess` with `-FullAccessJustification` (min 20 chars) so receipts under `C:/Temp/anti-mnemonic` work.
 
-Prompt file must live under `P:/anti-mnemonic` or `C:/Temp/anti-mnemonic`.
+Prompt file must live under the repository root or `C:/Temp/anti-mnemonic`.
 
 Read `.agents/skills/cli-dispatch/SKILL.md` for the command template.

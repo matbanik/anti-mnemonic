@@ -6,7 +6,7 @@ description: Runs ruff, pyright, and pytest before claiming work complete in the
 # Quality gate
 
 ```bash
-uv run ruff check src tests
+uv run ruff check src tests tools
 uv run pyright
 uv run pytest
 ```

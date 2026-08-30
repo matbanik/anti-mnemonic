@@ -1,5 +1,5 @@
 # Current focus
 
-Landed M1–M3 CLI, scoring contract from Codex plan review r1, slim cli-dispatch wrapper, public-repo files.
+KenLM is first-class. M1+KenLM head is 1.018454 (`ZBX8KQVJ`). M4 fable-5-high judge ran on 63 plates: LLM-vs-LLM ρ = 0.472 (weak); YAML unchanged. See `docs/experiment-m4.md`.
 
-Next: human-recall experiment (M5) only with real participants — do not invent observations. LLM judges (M4) remain secondary.
+Do not invent M5 participant data. Do not add an `llm_judge` feature weight.

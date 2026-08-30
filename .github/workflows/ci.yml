@@ -11,8 +11,13 @@ permissions:
 
 jobs:
   quality:
-    name: Quality Gate
-    runs-on: ubuntu-latest
+    name: Quality Gate (${{ matrix.os }} / ${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
       - name: Install uv
@@ -20,28 +25,19 @@ jobs:
         with:
           enable-cache: true
       - name: Set up Python
-        run: uv python install 3.12
+        run: uv python install ${{ matrix.python }}
       - name: Install
-        run: uv sync --group dev
+        run: uv sync --group dev --python ${{ matrix.python }}
       - name: Lint
-        run: uv run ruff check src tests
+        run: uv run --python ${{ matrix.python }} ruff check src tests
       - name: Type check
-        run: uv run pyright
+        run: uv run --python ${{ matrix.python }} pyright
       - name: Tests
-        run: uv run pytest -q
-
-  kenlm-extra:
-    name: KenLM extra import smoke
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - name: Install uv
-        uses: astral-sh/setup-uv@v6
-        with:
-          enable-cache: true
-      - name: Set up Python
-        run: uv python install 3.12
-      - name: Install with KenLM extra
-        run: uv sync --group dev --extra kenlm
-      - name: Import kenlm
-        run: uv run python -c "import kenlm; print('kenlm-ok')"
+        run: uv run --python ${{ matrix.python }} pytest -q
+      - name: Default-config KenLM smoke
+        run: uv run --python ${{ matrix.python }} antimnemonic explain Q8VXZBKJ --config config/default.yaml
+      - name: M1-plus-KenLM config smoke
+        run: uv run --python ${{ matrix.python }} antimnemonic explain Q8VXZBKJ --config config/baseline-kenlm.yaml
+      - name: Probing-bin candidate load
+        if: ${{ hashFiles('data/kenlm_chars.bin') != '' }}
+        run: uv run --python ${{ matrix.python }} pytest tests/test_kenlm_bin.py -q --override-ini addopts=

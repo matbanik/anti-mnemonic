@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 
@@ -16,3 +17,7 @@ def resolve_repo_path(relative: str | Path) -> Path:
     if path.is_absolute():
         return path
     return repo_root() / path
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()

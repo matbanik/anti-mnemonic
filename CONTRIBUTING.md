@@ -15,7 +15,7 @@ uv sync --group dev
 uv run pytest
 ```
 
-Python 3.12+ and [`uv`](https://docs.astral.sh/uv/).
+Python 3.12 or 3.13 (`>=3.12,<3.14`) and [`uv`](https://docs.astral.sh/uv/).
 
 ## Tests are the spec
 

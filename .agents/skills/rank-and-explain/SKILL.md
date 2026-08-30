@@ -6,7 +6,7 @@ description: Runs and extends the antimnemonic rank, explain, compare, and expor
 # Rank and explain
 
 - `rank` generates permutations, scores every candidate, sorts by `(-total, candidate)`.
-- `--export` / `--json` write the full ranking with per-feature normalized values and contributions plus `config_digest`.
+- `--export` / `--json` write the full ranking with per-feature normalized values, contributions, `config_digest`, and `model_sha256`.
 - `explain` must call `CompositeScorer.score` only — no second formula.
 - Group mean scores by index of a digit (default `8`).
 - `compare` reports Spearman correlation and top-N overlap between two YAML configs.

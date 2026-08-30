@@ -2,14 +2,25 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from antimnemonic.config import AppConfig
+from antimnemonic.config import AppConfig, ConfigError
 from antimnemonic.types import FEATURE_NAMES, Feature, ScoreResult
 
 _EPS = 1e-12
 
 
+def _unavailable_reason(feature: Feature) -> str:
+    reason = getattr(feature, "unavailable_reason", None)
+    if isinstance(reason, str) and reason:
+        return reason
+    return "unavailable"
+
+
 class CompositeScorer:
-    """Weighted sum of normalized features. Disabled/unavailable → contribution 0."""
+    """Weighted sum of normalized features.
+
+    Weight 0 or (weight 0 and unavailable) → contribution 0.
+    Positive weight and unavailable → ConfigError at construction.
+    """
 
     def __init__(self, config: AppConfig, features: Sequence[Feature]) -> None:
         self._config = config
@@ -18,6 +29,13 @@ class CompositeScorer:
         if missing:
             raise ValueError(f"missing features: {missing}")
         self._features = tuple(by_name[name] for name in FEATURE_NAMES)
+        for feature in self._features:
+            weight = self._config.weights[feature.name]
+            if weight > 0 and not feature.is_available():
+                raise ConfigError(
+                    f"{feature.name} is required (weight {weight}) but unavailable: "
+                    f"{_unavailable_reason(feature)}"
+                )
 
     @property
     def config(self) -> AppConfig:
@@ -38,7 +56,10 @@ class CompositeScorer:
         )
         model_ids: list[str] = []
         if self._config.kenlm_model_path:
-            model_ids.append(self._config.kenlm_model_path)
+            ident = self._config.kenlm_model_path
+            if self._config.kenlm_model_sha256:
+                ident = f"{ident}#sha256={self._config.kenlm_model_sha256}"
+            model_ids.append(ident)
 
         for feature in self._features:
             configured_weight = self._config.weights[feature.name]

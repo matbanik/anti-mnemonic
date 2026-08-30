@@ -49,12 +49,20 @@ class ScoreResult:
     def contribution_sum(self) -> float:
         return sum(self.contributions.values())
 
+    def model_sha256(self) -> str:
+        marker = "#sha256="
+        for ident in self.model_ids:
+            if marker in ident:
+                return ident.split(marker, 1)[1]
+        return ""
+
 
 @runtime_checkable
 class Feature(Protocol):
-    """Backend-neutral scorer. Optional extras report availability.
+    """Backend-neutral scorer. Unavailable backends report is_available() False.
 
     The composite owns execution, weights, and contribution assembly.
+    Positive-weight unavailable features fail closed at construction.
     Features must not import CLI code.
     """
 

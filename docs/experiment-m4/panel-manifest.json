@@ -1,0 +1,11 @@
+{
+  "n": 63,
+  "allow_untracked": true,
+  "source_sha256": {
+    "m1": "5a51ac5bd7ef27785b3018d194fcafaafcc8c1ef8f9e9e54321faa58fcf38228",
+    "m2": "90a1d825cf14c6c8a1e142110dfa7b85ff30cd5b68fdb95b48ece7038f4f4930",
+    "m1kenlm": "db65bc495ccf52b274e4f6f21190f8377d4c1c689a29512f7c261bc40cf77a16"
+  },
+  "panel_sha256": "f9dd116d2655924cb83121491a9ba025f1d19e19340969855f730ad37cb293fb",
+  "panel": "docs/experiment-m4-panel.csv"
+}

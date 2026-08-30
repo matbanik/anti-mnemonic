@@ -20,6 +20,7 @@ def write_csv(path: Path, ranked: Sequence[ScoreResult]) -> None:
         *[f"contrib_{name}" for name in FEATURE_NAMES],
         "config_version",
         "config_digest",
+        "model_sha256",
     ]
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
@@ -31,6 +32,7 @@ def write_csv(path: Path, ranked: Sequence[ScoreResult]) -> None:
                 "score": item.total,
                 "config_version": item.config_version,
                 "config_digest": item.config_digest,
+                "model_sha256": item.model_sha256(),
             }
             for name in FEATURE_NAMES:
                 row[f"norm_{name}"] = item.normalized[name]
@@ -43,6 +45,7 @@ def write_json(path: Path, ranked: Sequence[ScoreResult]) -> None:
     payload = {
         "count": len(ranked),
         "config_digest": ranked[0].config_digest if ranked else "",
+        "model_sha256": ranked[0].model_sha256() if ranked else "",
         "results": [
             {
                 "rank": rank,

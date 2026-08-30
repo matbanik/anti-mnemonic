@@ -9,7 +9,7 @@ from typing import Any, cast
 
 import yaml
 
-from antimnemonic.paths import resolve_repo_path
+from antimnemonic.paths import resolve_repo_path, sha256_file
 from antimnemonic.types import FEATURE_NAMES
 
 
@@ -37,6 +37,7 @@ class AppConfig:
     vowels: str
     digit_as_vowel: str
     kenlm_model_path: str
+    kenlm_model_sha256: str
     kenlm_log10_lo: float
     kenlm_log10_hi: float
     character_frequency_path: Path
@@ -132,6 +133,11 @@ def load_config(path: str | Path) -> AppConfig:
     kenlm_model_path = str(kenlm_raw.get("model_path", "") or "")
     kenlm_log10_lo = _as_float(kenlm_raw.get("log10_lo", -20.0), "kenlm.log10_lo")
     kenlm_log10_hi = _as_float(kenlm_raw.get("log10_hi", -1.0), "kenlm.log10_hi")
+    kenlm_model_sha256 = ""
+    if kenlm_model_path.strip():
+        model_file = resolve_repo_path(kenlm_model_path)
+        if model_file.is_file():
+            kenlm_model_sha256 = sha256_file(model_file)
 
     data_raw = _require_mapping(data.get("data"), "data")
     character_frequency_path = resolve_repo_path(str(data_raw.get("character_frequency")))
@@ -153,6 +159,7 @@ def load_config(path: str | Path) -> AppConfig:
         "pronounceability": {"vowels": vowels, "digit_as_vowel": digit_as_vowel},
         "kenlm": {
             "model_path": kenlm_model_path,
+            "model_sha256": kenlm_model_sha256,
             "log10_lo": kenlm_log10_lo,
             "log10_hi": kenlm_log10_hi,
         },
@@ -176,6 +183,7 @@ def load_config(path: str | Path) -> AppConfig:
         vowels=vowels,
         digit_as_vowel=digit_as_vowel,
         kenlm_model_path=kenlm_model_path,
+        kenlm_model_sha256=kenlm_model_sha256,
         kenlm_log10_lo=kenlm_log10_lo,
         kenlm_log10_hi=kenlm_log10_hi,
         character_frequency_path=character_frequency_path,

@@ -1,0 +1,20 @@
+flowchart LR
+    A["Character set<br/><b>ZQXJKVB8</b>"] --> B["<b>40,320</b><br/>permutations"]
+    B --> F["Feature judges<br/>char rarity · patterns<br/>keyboard · digit place<br/>n-grams · KenLM<br/>unpronounceable · looks"]
+    F --> S["<b>ScoreResult</b><br/>fixed bounds"]
+    Y["YAML weights"] --> S
+    S --> C["rank ↑<br/>explain<br/>export CSV / JSON"]
+
+    classDef source fill:#e7f3fb,stroke:#2f6b91,color:#13293d,stroke-width:2px;
+    classDef generate fill:#fff8df,stroke:#b99035,color:#13293d,stroke-width:2px;
+    classDef features fill:#edf8f2,stroke:#438363,color:#13293d,stroke-width:2px;
+    classDef config fill:#f3eefe,stroke:#7960a8,color:#13293d,stroke-width:2px;
+    classDef result fill:#e9efff,stroke:#4e67ad,color:#13293d,stroke-width:2px;
+    classDef output fill:#ffffff,stroke:#2f6b91,color:#13293d,stroke-width:2px;
+
+    class A source;
+    class B generate;
+    class F features;
+    class Y config;
+    class S result;
+    class C output;

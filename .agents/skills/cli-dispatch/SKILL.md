@@ -15,4 +15,4 @@ pwsh -NoProfile -File tools/Invoke-CodexDispatch.ps1 `
   -DispatchId "unique-id"
 ```
 
-Working directory is locked to `P:/anti-mnemonic`. Prompt files: repo or `C:/Temp/anti-mnemonic`. Cursor Agent CLI is not a reviewer.
+Working directory defaults to the repository root (parent of `tools/`). Prompt files: repo or `C:/Temp/anti-mnemonic`. Cursor Agent CLI is not a reviewer.

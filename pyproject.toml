@@ -3,17 +3,13 @@ name = "antimnemonic"
 version = "0.1.0"
 description = "Experimental heuristic ranker for hard-to-remember vanity license-plate strings."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.14"
 license = { text = "MIT" }
 authors = [{ name = "Mat Banik" }]
 dependencies = [
+    "kenlm-ex>=0.2.1",
     "pyyaml>=6.0.3",
     "typer>=0.16.0",
-]
-
-[project.optional-dependencies]
-kenlm = [
-    "kenlm-ex>=0.2.1",
 ]
 
 [project.scripts]
@@ -37,9 +33,6 @@ packages = ["src/antimnemonic"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
-markers = [
-    "kenlm: requires the optional kenlm extra and a model file",
-]
 
 [tool.ruff]
 target-version = "py312"

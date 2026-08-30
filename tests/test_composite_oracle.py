@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from antimnemonic.config import load_config
+from antimnemonic.config import ConfigError, load_config
 from antimnemonic.paths import repo_root
 from antimnemonic.scorer import CompositeScorer, contributions_match_total
 from tests.conftest import fake_bundle
@@ -72,8 +72,19 @@ def test_zero_variance_bounds_force_normalized_zero() -> None:
     assert ab.total == 0.1
 
 
-def test_disabled_feature_zeroes_contribution() -> None:
+def test_positive_weight_unavailable_feature_fails_closed() -> None:
     config = _oracle_config(character_rarity=0.8, keyboard_irregularity=0.2)
+    features = fake_bundle(
+        {"AB": 1.0, "BA": 1.0},
+        {"AB": 0.5, "BA": 0.5},
+        primary_available=False,
+    )
+    with pytest.raises(ConfigError, match="character_rarity"):
+        CompositeScorer(config, features)
+
+
+def test_zero_weight_unavailable_feature_zeroes_contribution() -> None:
+    config = _oracle_config(keyboard_irregularity=1.0)
     features = fake_bundle(
         {"AB": 1.0, "BA": 1.0},
         {"AB": 0.5, "BA": 0.5},
@@ -84,7 +95,7 @@ def test_disabled_feature_zeroes_contribution() -> None:
     assert ab.available["character_rarity"] is False
     assert ab.weights["character_rarity"] == 0.0
     assert ab.contributions["character_rarity"] == 0.0
-    assert ab.total == 0.1
+    assert ab.total == pytest.approx(0.5)
 
 
 def test_lexicographic_tie_break() -> None:

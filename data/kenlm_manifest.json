@@ -1,0 +1,52 @@
+{
+  "corpus": {
+    "work": "The Time Machine",
+    "author": "H. G. Wells",
+    "edition": "Project Gutenberg ebook 35, 35-0.txt",
+    "url": "https://www.gutenberg.org/files/35/35-0.txt",
+    "license": "US public domain (pre-1929 work). Project Gutenberg header/footer stripped before training; do not treat the PG trademark license as covering the book text.",
+    "source_path": "data/time_machine_pg35.txt",
+    "source_sha256": "507f5cca3fa0b2bac1d7e6daac24852564639d62a8b9247a7f714511a0b8e032",
+    "extracted_range": "Bytes between *** START OF THE PROJECT GUTENBERG EBOOK THE TIME MACHINE *** and *** END OF THE PROJECT GUTENBERG EBOOK THE TIME MACHINE ***"
+  },
+  "preprocess": {
+    "script": "antimnemonic.kenlm_train.tokenize_prose",
+    "unicode_normalization": "NFC",
+    "case": "uppercase",
+    "alphabet": "A-Z0-9",
+    "punctuation": "stripped",
+    "unit": "whitespace-delimited token; tokens shorter than 2 kept-chars dropped",
+    "output_path": "data/english_chars.txt",
+    "output_sha256": "7dd4bfc8ec674c012a8c6de9bfb162aa993367ded1d27ad82e3ef4cd10ae4400",
+    "unknown_token": "<unk> in ARPA; KenLM OOV backoff"
+  },
+  "model": {
+    "path": "data/kenlm_chars.arpa",
+    "order": 5,
+    "estimator": "antimnemonic.arpa_estimate.estimate_arpa (interpolated modified Kneser-Ney; discounts fall back to 0.5/1.0/1.5). Prefer KenLM lmplz -o 5 --discount_fallback when available (tools/build_char_lm.sh).",
+    "sha256": "535995013e8b835330040829c7f98e2c89d2dbc24cb09b912a651b49f9ce2545"
+  },
+  "probing_binary": {
+    "path": "data/kenlm_chars.bin",
+    "status": "not_produced",
+    "structure": "probing",
+    "reason": "Windows kenlm-ex 0.2.1 wheel has no build_binary. This checkout's WSL2 Ubuntu had no g++/cmake and sudo required a password; Docker was not running. Query/ranking does not need the binary.",
+    "producer": {
+      "package": "kenlm-ex",
+      "version": "0.2.1",
+      "sdist_url": "https://files.pythonhosted.org/packages/f6/b4/27645afa4004a14b6805f6275f56cada3a12c3ab9f479e3b8a631d070fbe/kenlm_ex-0.2.1.tar.gz",
+      "sdist_sha256": "6657c2fd8b3650e0c234d1309272041ae4fd712d7fe27b60e3c72f57d5cebb55",
+      "script": "tools/build_kenlm_binary.sh",
+      "KENLM_MAX_ORDER": 6,
+      "argv": "build_binary probing data/kenlm_chars.arpa data/kenlm_chars.bin"
+    }
+  },
+  "bounds_calibration": {
+    "charset": "ZQXJKVB8",
+    "n": 40320,
+    "log10_lo": -27.952213287353516,
+    "log10_hi": -22.359058380126953,
+    "rule": "extrema of KenLM sentence log10 with bos/eos over every permutation; clipping_count=0 on that set",
+    "policy": "These YAML bounds are for length-8 plates scored as space-separated characters. Other lengths may clip."
+  }
+}

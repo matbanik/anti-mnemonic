@@ -23,6 +23,8 @@ def test_explain_prints_score_and_caveat() -> None:
     assert result.exit_code == 0, result.output
     assert "Q8VXZBKJ" in result.output
     assert "score:" in result.output
+    assert "model:" in result.output
+    assert "sha256=" in result.output
     assert "character_rarity" in result.output
     assert "not a validated measure" in result.output
 
@@ -47,4 +49,5 @@ def test_rank_top_and_export(tmp_path: Path) -> None:
     assert "candidates=6" in result.output
     text = csv_path.read_text(encoding="utf-8")
     assert text.splitlines()[0].startswith("rank,candidate,score")
+    assert "model_sha256" in text.splitlines()[0]
     assert len(text.splitlines()) == 7

@@ -1,0 +1,258 @@
+{
+  "model": "claude-fable-5-thinking-high",
+  "ordered": [
+    {
+      "candidate": "BQKV8XJZ",
+      "reason": "buried digit and jumbled rare consonants with no chunkable run"
+    },
+    {
+      "candidate": "BQKV8ZJX",
+      "reason": "center digit splits four unrelated rare letters each side"
+    },
+    {
+      "candidate": "ZKVQ8BXJ",
+      "reason": "mid digit plus awkward VQ cluster resists grouping"
+    },
+    {
+      "candidate": "ZKQV8BXJ",
+      "reason": "KQV jumble around center digit, no anchor"
+    },
+    {
+      "candidate": "ZBQV8KXJ",
+      "reason": "digit dead-center, interior QV/KX pairs unpronounceable"
+    },
+    {
+      "candidate": "BQJV8ZKX",
+      "reason": "JV8ZK core is noise, no rhythm"
+    },
+    {
+      "candidate": "ZJVK8XBQ",
+      "reason": "scrambled JVK before mid digit, weak edges"
+    },
+    {
+      "candidate": "ZKVJ8XBQ",
+      "reason": "four-consonant run into buried digit"
+    },
+    {
+      "candidate": "BQKX8JVZ",
+      "reason": "mid digit, JVZ tail is unorderable"
+    },
+    {
+      "candidate": "BQKX8VJZ",
+      "reason": "same jumble with swapped tail, no cue"
+    },
+    {
+      "candidate": "BQKX8JZV",
+      "reason": "JZV tail defies chunking"
+    },
+    {
+      "candidate": "BQK8XJVZ",
+      "reason": "digit inside, XJVZ tail is pure noise"
+    },
+    {
+      "candidate": "BQK8XJZV",
+      "reason": "XJZV tail has no familiar bigram"
+    },
+    {
+      "candidate": "BQJX8KVZ",
+      "reason": "KVZ tail plus interior digit blocks rehearsal"
+    },
+    {
+      "candidate": "BQKX8VZJ",
+      "reason": "VZJ tail awkward, digit mid-string"
+    },
+    {
+      "candidate": "BQKX8ZJV",
+      "reason": "ZJV tail rare, no grouping"
+    },
+    {
+      "candidate": "BQKX8ZVJ",
+      "reason": "ZVJ tail slightly patternless"
+    },
+    {
+      "candidate": "BQJX8ZKV",
+      "reason": "ZKV tail jumbled after mid digit"
+    },
+    {
+      "candidate": "BQJX8ZVK",
+      "reason": "ZVK tail weakly orderable"
+    },
+    {
+      "candidate": "BQJX8VZK",
+      "reason": "VZK tail low-frequency trigram"
+    },
+    {
+      "candidate": "BQK8VZJX",
+      "reason": "interior digit, VZJX run unchunkable"
+    },
+    {
+      "candidate": "BQK8ZVJX",
+      "reason": "ZVJX run after buried digit"
+    },
+    {
+      "candidate": "BQJ8VZKX",
+      "reason": "VZKX tail noisy, digit hidden"
+    },
+    {
+      "candidate": "BQJ8ZVKX",
+      "reason": "ZVKX tail rare, mid digit"
+    },
+    {
+      "candidate": "BQJZ8VKX",
+      "reason": "JZ pair jarring beside center digit"
+    },
+    {
+      "candidate": "ZBXJ8VKQ",
+      "reason": "XJ8V core breaks any syllable"
+    },
+    {
+      "candidate": "ZKXJV8BQ",
+      "reason": "five-consonant run before late digit"
+    },
+    {
+      "candidate": "ZVKXJ8BQ",
+      "reason": "KXJ cluster hard, digit offset"
+    },
+    {
+      "candidate": "ZJVKX8BQ",
+      "reason": "JVKX run unpronounceable"
+    },
+    {
+      "candidate": "ZKVJX8BQ",
+      "reason": "KVJX run, only BQ tail anchors"
+    },
+    {
+      "candidate": "ZBX8KQVJ",
+      "reason": "KQVJ tail scrambles Q placement"
+    },
+    {
+      "candidate": "ZBX8QKVJ",
+      "reason": "QKV tail rare, weak order cue"
+    },
+    {
+      "candidate": "ZBX8KVQJ",
+      "reason": "VQJ ending resists rehearsal"
+    },
+    {
+      "candidate": "ZBX8VKQJ",
+      "reason": "KQJ tail awkward"
+    },
+    {
+      "candidate": "ZBX8KVJQ",
+      "reason": "KVJQ tail jumbled but Q-final aids slightly"
+    },
+    {
+      "candidate": "ZBX8JVKQ",
+      "reason": "JVK mid-tail noise, Q-final anchor"
+    },
+    {
+      "candidate": "ZKX8BQVJ",
+      "reason": "BQV tail mildly groupable"
+    },
+    {
+      "candidate": "ZKV8XBQJ",
+      "reason": "XBQ chunk gives faint handle"
+    },
+    {
+      "candidate": "ZKV8BXJQ",
+      "reason": "BXJ tail noisy, edges plain"
+    },
+    {
+      "candidate": "ZJV8KXBQ",
+      "reason": "KXBQ tail forms loose chunk"
+    },
+    {
+      "candidate": "ZB8VQKXJ",
+      "reason": "VQ pair odd but early digit helps"
+    },
+    {
+      "candidate": "ZB8QVKXJ",
+      "reason": "QVK run offsets early-digit advantage"
+    },
+    {
+      "candidate": "ZB8KXJVQ",
+      "reason": "early digit, KXJV interior still noise"
+    },
+    {
+      "candidate": "ZB8XJVKQ",
+      "reason": "early digit, XJV interior jumbled"
+    },
+    {
+      "candidate": "ZB8VKXJQ",
+      "reason": "early digit and VK pair mildly chunkable"
+    },
+    {
+      "candidate": "ZK8BXJVQ",
+      "reason": "digit third, BXJV interior noisy"
+    },
+    {
+      "candidate": "ZKXB8QVJ",
+      "reason": "KXB block plus central digit semi-regular"
+    },
+    {
+      "candidate": "ZKXB8VJQ",
+      "reason": "KXB8 block reads as one unit"
+    },
+    {
+      "candidate": "ZQKXB8VJ",
+      "reason": "ZQ onset distinctive, KXB8 chunk"
+    },
+    {
+      "candidate": "ZJXB8VKQ",
+      "reason": "JXB8 block groups, Q-final anchor"
+    },
+    {
+      "candidate": "ZVJXB8KQ",
+      "reason": "XB8 chunk plus KQ tail groups fairly"
+    },
+    {
+      "candidate": "ZVKXB8QJ",
+      "reason": "VKXB8 run rehearses as one sweep"
+    },
+    {
+      "candidate": "ZVKXB8JQ",
+      "reason": "same sweep with cleaner JQ tail"
+    },
+    {
+      "candidate": "ZQVKXB8J",
+      "reason": "digit near edge, ZQ onset memorable"
+    },
+    {
+      "candidate": "ZKVJXB8Q",
+      "reason": "digit seventh, Q-final gives frame"
+    },
+    {
+      "candidate": "ZJVKXB8Q",
+      "reason": "letters-then-8Q frame is scannable"
+    },
+    {
+      "candidate": "ZBQ8VKXJ",
+      "reason": "ZBQ8 opening chunks cleanly"
+    },
+    {
+      "candidate": "Z8BQVKXJ",
+      "reason": "Z8 onset plus BQ pair chunk well"
+    },
+    {
+      "candidate": "ZV8BQKXJ",
+      "reason": "early digit and BQK block aid grouping"
+    },
+    {
+      "candidate": "Z8BXJVKQ",
+      "reason": "Z8 onset and Q-final bracket the string"
+    },
+    {
+      "candidate": "Q8VXZBKJ",
+      "reason": "Q8 onset is a strong distinctive anchor"
+    },
+    {
+      "candidate": "ZQX8JKVB",
+      "reason": "ZQX8 opening plus JKVB near-alphabetic feel"
+    },
+    {
+      "candidate": "ZQXJKVB8",
+      "reason": "edge digit and ZQXJ/KVB8 split into two clean chunks"
+    }
+  ],
+  "caveat": "LLM proxy, not human recall"
+}
